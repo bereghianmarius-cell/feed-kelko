@@ -172,10 +172,9 @@ def access_token():
         "client_id": CLIENT_ID,
         "client_secret": CLIENT_SECRET,
         "grant_type": "client_credentials",
-    }, timeout=(15, 60))
-         if not response.ok: raise RuntimeError("ERRORE TOKEN: " + response.text)
-    print("ERRORE TOKEN:", response.text)
-    response.raise_for_status()
+        }, timeout=(15, 60))
+    if not response.ok:
+        raise RuntimeError("ERRORE TOKEN: " + response.text)
     return response.json()["access_token"]
 
 
